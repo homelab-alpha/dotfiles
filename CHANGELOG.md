@@ -70,6 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore(renovate): ignore bot and owner commits [19b7d68](https://github.com/homelab-alpha/dotfiles/commit/19b7d6857d8d91977063d066487675b9c2c9267a) by [@homelab-alpha](https://github.com/homelab-alpha)
 - ci(release): tag version commit, fix mentions [d9ba6f5](https://github.com/homelab-alpha/dotfiles/commit/d9ba6f5b42d2bf3f8ba1590e428d36fed751b5fe) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(policy): fix timeout-minutes indentation [c1914ed](https://github.com/homelab-alpha/dotfiles/commit/c1914ed9daa4ba577f9f21682193dbe011fb2ba7) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: record the Kairos card checks [1785d02](https://github.com/homelab-alpha/dotfiles/commit/1785d02038912166c3c0b717ac4439dc18dc61b7) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Deprecated
 
