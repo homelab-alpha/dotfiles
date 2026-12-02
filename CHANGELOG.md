@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   branch
 - feat(github): add accessibility checks [f350d18](https://github.com/homelab-alpha/dotfiles/commit/f350d1824307097ae0f21503eb86439d0381796d) by [@homelab-alpha](https://github.com/homelab-alpha)
 - feat(scripts): support NO_COLOR [603e17c](https://github.com/homelab-alpha/dotfiles/commit/603e17c5ffcdd887fcb82638a83e9f11ef2e3080) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(ci): add yearly copyright year update [16fc7b8](https://github.com/homelab-alpha/dotfiles/commit/16fc7b8639f37d093073b1b4177e94a92d74897c) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Changed
 
@@ -93,6 +94,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(workflow): do not draft Renovate PRs [eed3611](https://github.com/homelab-alpha/dotfiles/commit/eed3611422970877e283116fbf47a5b5d233ec71) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(renovate): remove invalid security rule that disabled grouping [d1e4ad7](https://github.com/homelab-alpha/dotfiles/commit/d1e4ad7caa94f671d9a140e38b14980e894e9018) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(renovate): label all updates in a group [c9d2744](https://github.com/homelab-alpha/dotfiles/commit/c9d27440e640014db7b1a16d9b2a0592c23a7080) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(scripts): sync two scripts with shell-script [2e42809](https://github.com/homelab-alpha/dotfiles/commit/2e428095d7a6c8ca59b257763a7f5506f961d09f) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Security
 
