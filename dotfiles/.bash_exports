@@ -17,20 +17,20 @@ export PATH=$PATH:/usr/local/hugo-extended
 export EDITOR=nano
 
 # Language and locale (UTF-8)
-export LANGUAGE DEFAULT=en_US:en
-export LANG DEFAULT=en_US.UTF-8
+export LANGUAGE=en_US:en
+export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 export LC_CTYPE=en_US.UTF-8
-export LC_NUMERIC DEFAULT=en_US.UTF-8
-export LC_TIME DEFAULT=en_US.UTF-8
-export LC_MONETARY DEFAULT=en_US.UTF-8
-export LC_PAPER DEFAULT=en_US.UTF-8
-export LC_NAME DEFAULT=en_US.UTF-8
-export LC_ADDRESS DEFAULT=en_US.UTF-8
-export LC_TELEPHONE DEFAULT=en_US.UTF-8
-export LC_MEASUREMENT DEFAULT=en_US.UTF-8
-export LC_IDENTIFICATION DEFAULT=en_US.UTF-8
-export PAPERSIZE DEFAULT=letter
+export LC_NUMERIC=en_US.UTF-8
+export LC_TIME=en_US.UTF-8
+export LC_MONETARY=en_US.UTF-8
+export LC_PAPER=en_US.UTF-8
+export LC_NAME=en_US.UTF-8
+export LC_ADDRESS=en_US.UTF-8
+export LC_TELEPHONE=en_US.UTF-8
+export LC_MEASUREMENT=en_US.UTF-8
+export LC_IDENTIFICATION=en_US.UTF-8
+export PAPERSIZE=letter
 
 # Colors of man pages in less
 export LESS_TERMCAP_mb=$'\E[1;31m'  # begin blink

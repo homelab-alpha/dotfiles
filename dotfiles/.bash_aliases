@@ -201,9 +201,9 @@ alias tv="tmux attach -t tv-session || tmux new -s tv-session \; split-window -v
 alias tn="tmux attach -t tn-session || tmux new -s tn-session \; split-window -v \; split-window -h \; select-pane -t 1 \; split-window -h \; select-pane -t 1"
 alias tm="tmux attach -t temp-session || tmux new -s temp-session \; split-window -h \; select-pane -t 1"
 
-alias ts-kill="tmux kill-session -t tm-session"
+alias ts-kill="tmux kill-session -t tmux-session"
 alias th-kill="tmux kill-session -t th-session"
-alias tm-kill="tmux kill-session -t temps-session"
+alias tm-kill="tmux kill-session -t temp-session"
 alias tn-kill="tmux kill-session -t tn-session"
 alias tv-kill="tmux kill-session -t tv-session"
 
