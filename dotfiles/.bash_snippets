@@ -1,4 +1,4 @@
-# Snippets
+# Snippets: shell functions. ~/.bashrc loads this file.
 
 # Functions:
 # Syntax: function <function_name>() {}
@@ -54,7 +54,8 @@ function targzip() {
 ########################################################################################################################
 
 # Archive Files and Folders
-# Description: Create a .tar.zip archive, using `zip` for compression
+# Description: Create an encrypted .tar.zip archive of a folder. zip asks for
+# a password.
 # Usage example: tarzip /path/to/folder
 function tarzip() {
   local input_folder="$1"
@@ -96,8 +97,8 @@ function tarzip() {
 ########################################################################################################################
 
 # Archive Extractor
-# Description: Extracts archived files or mounts disk images
-# Usage example: ex /path/to/folder
+# Description: Extracts archived files or mounts disk images (.dmg)
+# Usage example: ex /path/to/archive.tar.gz
 function ex() {
   if [ -f "$1" ]; then
     case "$1" in
@@ -126,7 +127,8 @@ function ex() {
 ########################################################################################################################
 
 # Copy and Go
-# Description: Copies a file or directory and enters it
+# Description: Copies a file or directory. After a directory is copied, the
+# shell enters the copy.
 # Example usage: cpg source_file.txt destination_directory/
 function cpg() {
   if [ $# -ne 2 ]; then
@@ -176,7 +178,8 @@ function mkdirg() {
 ########################################################################################################################
 
 # Move and Go
-# Description: Move a file or directory and enter it
+# Description: Moves a file or directory. After a directory is moved, the
+# shell enters it.
 # Example usage: mvg source_file.txt destination_directory/
 function mvg() {
   if [ $# -ne 2 ]; then
@@ -204,8 +207,8 @@ function mvg() {
 ########################################################################################################################
 
 # UP
-# Description: Goes up a specified number of directories ( i.e. up 4 )
-# Example usage: up 2 go up 2 directories
+# Description: Goes up a number of directory levels (default 1)
+# Example usage: up 2
 function up() {
   local levels=${1:-1} # Set the default level to 1 if not specified
   local target=""
@@ -226,7 +229,7 @@ function up() {
 ########################################################################################################################
 
 # Curl
-# Description: Use Curl for website health check
+# Description: Checks with curl whether a website answers over HTTPS or HTTP
 # Example usage: health-check example.com
 function health-check() {
   green="\e[32m"
@@ -265,8 +268,9 @@ function health-check() {
 ########################################################################################################################
 
 # Network
-# Description: network pings a DNS server in the following order:
-# Internal DNS servers: Adguard Home and External: Quad9 DNS servers.
+# Description: Checks the internal DNS servers (AdGuard Home), then the
+# internet connection. When that fails, it pings the Quad9 DNS servers to tell
+# a DNS failure from a network failure.
 function network() {
   GREEN="\e[32m"
   RED="\e[31m"

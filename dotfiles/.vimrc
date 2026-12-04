@@ -12,7 +12,7 @@
 " Disable compatibility with vi which can cause unexpected issues.
 set nocompatible
 
-" Enable type file detection. Vim will be able to try to detect the type of file is use.
+" Enable file type detection, so Vim knows the type of the file in use.
 filetype on
 
 " Enable plugins and load plugin for the detected file type.
@@ -27,7 +27,7 @@ syntax on
 " Set the color scheme, type this command:
 ":colorscheme molokai
 
-" Add numbers to the file.
+" Show line numbers.
 set number
 
 " Set shift width to 2 spaces.
@@ -42,13 +42,13 @@ set expandtab
 " Do not save backup files.
 set nobackup
 
-" Do not let cursor scroll below or above N number of lines when scrolling.
+" Keep at least 10 lines above and below the cursor when scrolling.
 set scrolloff=10
 
 " Do not wrap lines. Allow long lines to extend as far as the line goes.
 set nowrap
 
-" While searching though a file incrementally highlight matching characters as you type.
+" While searching through a file, highlight the matching characters as you type.
 set incsearch
 
 " Ignore capital letters during search.
@@ -64,19 +64,19 @@ set showcmd
 " Show the mode you are on the last line.
 set showmode
 
-" Show matching words during a search.
+" Briefly jump to the matching bracket when a bracket is typed.
 set showmatch
 
 " Use highlighting when doing a search.
 set hlsearch
 
-" Set the commands to save in history default number is 20.
+" Remember the last 1000 commands (the default is 20).
 set history=1000
 
 " Enable auto completion menu after pressing TAB.
 set wildmenu
 
-" Make wildmenu behave like similar to Bash completion.
+" Make wildmenu behave like Bash completion.
 set wildmode=list:longest
 
 " There are certain files that we would never want to edit with Vim.
@@ -94,7 +94,7 @@ nnoremap <silent> <leader>p :%w !lp<CR>
 " Type jj to exit insert mode quickly.
 inoremap jj <Esc>
 
-" Press the space bar to type the : character in command mode.
+" Press the space bar in normal mode to type the : character.
 nnoremap <space> :
 
 " Pressing the letter o will open a new line below the current one.
