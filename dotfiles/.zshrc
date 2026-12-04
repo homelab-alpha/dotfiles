@@ -87,9 +87,8 @@ case "$TERM" in
 xterm-color | *-256color) color_prompt=yes ;;
 esac
 
-# uncomment for a colored prompt, if the terminal has the capability; turned
-# off by default to not distract the user: the focus in a terminal window
-# should be on the output of commands, not on the prompt
+# The colored prompt is on when the terminal supports it. Comment out the next
+# line to turn it off.
 force_color_prompt=yes
 
 if [ -n "$force_color_prompt" ]; then
@@ -240,11 +239,11 @@ precmd() {
     fi
 }
 
-# enable color support of ls, less and man, and also add handy aliases
+# Enable the colors of ls and of the completion lists (dircolors)
 if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
 
-    # Take advantage of $LS_COLORS for completion as well
+    # Use the ls colors for the completion lists too
     zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
     zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;36'
     LS_COLORS="di=36:ln=35:so=31:pi=33:ex=32:bd=34;46:cd=34;43:su=30;41:sg=30;46:tw=30;42:ow=30;43"
@@ -256,12 +255,6 @@ if [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
     # change suggestion color
     ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#999'
 fi
-
-# NOTE: UNDER REVIEW
-# enable command-not-found if the command is available
-# if [ -x /usr/lib/command-not-found ]; then
-#     . /usr/lib/command-not-found
-# fi
 
 # enable command-not-found if installed
 if [ -f /etc/zsh_command_not_found ]; then

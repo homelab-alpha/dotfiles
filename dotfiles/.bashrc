@@ -23,7 +23,7 @@ esac
 # See bash(1) for more options
 HISTCONTROL=ignoreboth
 
-# Set History format to include timestamps
+# Show the date and time of each command in the output of history
 HISTTIMEFORMAT="%d/%m/%y %T"
 
 # append to the history file, don't overwrite it
@@ -33,10 +33,11 @@ shopt -s histappend
 HISTSIZE=1000
 HISTFILESIZE=2000
 
-# Set History stop
+# Uncomment to stop recording the history
 # set +o history
 
-# Don't put duplicate lines in the history and do not add lines that start with a space
+# This replaces HISTCONTROL above: remove earlier copies of a command from the
+# history, and do not add lines that start with a space
 export HISTCONTROL=erasedups:ignoredups:ignorespace
 
 # check the window size after each command and, if necessary,
@@ -60,9 +61,8 @@ case "$TERM" in
 xterm-color | *-256color) color_prompt=yes ;;
 esac
 
-# uncomment for a colored prompt, if the terminal has the capability; turned
-# off by default to not distract the user: the focus in a terminal window
-# should be on the output of commands, not on the prompt
+# The colored prompt is on when the terminal supports it. Comment out the next
+# line to turn it off.
 force_color_prompt=yes
 
 if [ -n "$force_color_prompt" ]; then
@@ -105,11 +105,12 @@ xterm* | rxvt*)
 
 esac
 
-# enable color support of ls, less and man, and also add handy aliases
+# Enable the colors of ls (dircolors)
 if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
 
-    # Take advantage of $LS_COLORS for completion as well
+    # Own colors: directories cyan, links magenta, sockets red, pipes yellow,
+    # executables green, and backgrounds for devices and special permissions
     LS_COLORS="di=36:ln=35:so=31:pi=33:ex=32:bd=34;46:cd=34;43:su=30;41:sg=30;46:tw=30;42:ow=30;43"
 fi
 

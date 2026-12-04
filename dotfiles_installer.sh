@@ -6,23 +6,26 @@
 # Version: 1.1.0
 
 # Description:
-# This script manages the installation and uninstallation of dotfiles. It backs
-# up existing dotfiles before installing new ones and can restore backups during
-# uninstallation. The script checks if Git is installed, as it is necessary for
-# managing dotfiles repositories.
+# This script installs or uninstalls the dotfiles. Before an installation it
+# copies the existing dotfiles to ~/dotfiles-backup/before-installation, and an
+# uninstallation puts that backup back. Git must be installed for an
+# installation.
 
-# Usage:
-# Options and arguments:
-# - The script presents a menu to choose between installing and uninstalling dotfiles.
-# - Follow the on-screen prompts to complete the desired action.
+# Usage: ./dotfiles_installer.sh
+# The script shows a menu to choose between installing and uninstalling the
+# dotfiles.
 
 # Examples:
 # - To install dotfiles: Run the script and select "Install dotfiles".
 # - To uninstall dotfiles: Run the script and select "Uninstall dotfiles".
 
 # Notes:
-# - Ensure that Git is installed on your system before running the script.
-# - The script assumes that the dotfiles directory is located at $HOME/dotfiles.
+# - The script expects this repository in $HOME/dotfiles.
+# - An installation removes .git, .github, and .gitignore from $HOME/dotfiles,
+#   so that folder is no longer a Git repository.
+# - An uninstallation first copies the current dotfiles to
+#   ~/dotfiles-backup/before-uninstallation, then removes them, restores the
+#   backup from before the installation, and removes $HOME/dotfiles.
 
 # Function to check if Git is installed
 check_git() {
@@ -32,7 +35,7 @@ check_git() {
     fi
 }
 
-# Function to create a backup directory and backup files
+# Function to copy the existing dotfiles to the backup before the installation
 create_backup() {
     local backup_dir="$HOME/dotfiles-backup/before-installation"
     mkdir -p "$backup_dir"
@@ -52,8 +55,8 @@ create_backup() {
     echo "Backup completed at: $backup_dir"
 }
 
-# Function to install dotfiles
-# Copy all files starting with .bash_ from dotfiles directory to home directory
+# Function to copy the dotfiles, .bash-script, and .nano to $HOME and to create
+# ~/.versioning
 install_dotfiles() {
 
     if [ -d "$HOME/dotfiles/dotfiles" ]; then
@@ -82,7 +85,7 @@ install_dotfiles() {
     fi
 }
 
-# Function to backup files before uninstallation
+# Function to copy the current dotfiles to a backup before the uninstallation
 backup_files() {
     local backup_dir="$HOME/dotfiles-backup/before-uninstallation"
     mkdir -p "$backup_dir"
@@ -112,7 +115,7 @@ remove_dotfiles() {
     echo "dotfiles successfully removed"
 }
 
-# Function to restore backup files
+# Function to restore the backup that was made before the installation
 restore_backup() {
     local backup_dir="$HOME/dotfiles-backup/before-installation"
     cp -a "$backup_dir"/. "$HOME" || {
