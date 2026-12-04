@@ -322,6 +322,8 @@ function network() {
     else
       log_message "ping to 9.9.9.9 failed, now ping to 149.112.112.112"
       if check_ping "149.112.112.112"; then
+        log_message "ping to 149.112.112.112 works, we have a DNS failure"
+      else
         log_message "ping to 149.112.112.112 also failed, the network has an issue!"
         ifconfig >>"DNS failure interface ${STAMP}.txt"
       fi

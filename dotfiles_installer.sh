@@ -2,8 +2,8 @@
 
 # Script Name: dotfiles_installer.sh
 # Author: GJS (homelab-alpha)
-# Date: 2024-10-28T08:21:31+01:00
-# Version: 1.1.0
+# Date: 2026-12-04T08:42:04+01:00
+# Version: 1.1.1
 
 # Description:
 # This script installs or uninstalls the dotfiles. Before an installation it
@@ -130,7 +130,7 @@ install() {
     create_backup &&
         install_dotfiles &&
         echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles installation completed" >>"$HOME/dotfiles.log" &&
-        echo "Installation completed. Check dotfiles_installation.log for details."
+        echo "Installation completed. Check ~/dotfiles.log for details."
 }
 
 # Main function for uninstallation
@@ -140,10 +140,10 @@ uninstall() {
         sleep 0.5 &&
         restore_backup; then
         echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles uninstallation completed" >>"$HOME/dotfiles.log"
-        echo "Uninstallation completed. Check dotfiles_installation.log for details."
+        echo "Uninstallation completed. Check ~/dotfiles.log for details."
     else
         echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles uninstallation encountered errors" >>"$HOME/dotfiles.log"
-        echo "Uninstallation encountered errors. Check dotfiles_installation.log for details."
+        echo "Uninstallation encountered errors. Check ~/dotfiles.log for details."
     fi
     sleep 0.5
     rm -rf ~/dotfiles
