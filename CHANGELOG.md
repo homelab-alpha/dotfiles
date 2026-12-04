@@ -73,6 +73,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ci(release): tag version commit, fix mentions [d9ba6f5](https://github.com/homelab-alpha/dotfiles/commit/d9ba6f5b42d2bf3f8ba1590e428d36fed751b5fe) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(policy): fix timeout-minutes indentation [c1914ed](https://github.com/homelab-alpha/dotfiles/commit/c1914ed9daa4ba577f9f21682193dbe011fb2ba7) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs: record the Kairos card checks [1785d02](https://github.com/homelab-alpha/dotfiles/commit/1785d02038912166c3c0b717ac4439dc18dc61b7) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: fix spelling and grammar [2a8c6a5](https://github.com/homelab-alpha/dotfiles/commit/2a8c6a58821dab30b2ead7fa206a6fa98413ef54) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: improve code comments [7a93886](https://github.com/homelab-alpha/dotfiles/commit/7a9388619a1ced62301eb3839ed37053c7900ac2) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore: sync code comments from blueprint [c8f89e5](https://github.com/homelab-alpha/dotfiles/commit/c8f89e59039798040f9d38225a4f2644762dc31c) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Deprecated
 
@@ -96,6 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(renovate): remove invalid security rule that disabled grouping [d1e4ad7](https://github.com/homelab-alpha/dotfiles/commit/d1e4ad7caa94f671d9a140e38b14980e894e9018) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(renovate): label all updates in a group [c9d2744](https://github.com/homelab-alpha/dotfiles/commit/c9d27440e640014db7b1a16d9b2a0592c23a7080) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(scripts): sync two scripts with shell-script [2e42809](https://github.com/homelab-alpha/dotfiles/commit/2e428095d7a6c8ca59b257763a7f5506f961d09f) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix: correct dotfiles bugs [f83dcf4](https://github.com/homelab-alpha/dotfiles/commit/f83dcf41e6e0c8916259c13c35d1df0f7e6d0d0f) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Security
 
