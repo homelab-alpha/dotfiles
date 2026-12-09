@@ -236,7 +236,7 @@ dotfiles/
 │   ├── pull_request_template.md                # Pull request template
 │   ├── renovate.json                           # Renovate dependency automation
 │   └── super_linter.env                        # Super Linter environment configuration
-├── .nano/                                      # nano syntax highlighting files (17 files)
+├── .nano/                                      # nano syntax highlighting files (13 files)
 ├── dotfiles/                                   # Configuration files for the shell and tools
 │   ├── .bash_aliases                           # Bash aliases
 │   ├── .bash_exports                           # Exported environment variables
