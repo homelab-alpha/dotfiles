@@ -1,4 +1,5 @@
 syntax "css" "\.css$"
+comment "/*|*/"
 color brightred "."
 color brightyellow start="\{" end="\}"
 color brightwhite start=":" end="[;^\{]"

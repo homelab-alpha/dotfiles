@@ -1,4 +1,5 @@
-syntax "ml" ".*\.([jrs]?html?|xml|sgml?|lhtml|opml|kdevelop|vcproj|glade|xsd|plist|gcs|dtd|dcl)$" "catalog$" "docbook$"
+syntax "ml" "\.(xml|sgml?|opml|kdevelop|vcproj|glade|xsd|plist|gcs|dtd|dcl)$" "catalog$" "docbook$"
+comment "<!--|-->"
 color white "^.+$"
 color green  start="<" end=">"
 color cyan   "<[^> ]+"

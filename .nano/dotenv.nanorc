@@ -1,5 +1,6 @@
 # Supports `.env` files
-syntax "dotenv" "\/\.env(\.old|\.bak|.example|~)?$"
+syntax "dotenv" "(^|/)\.env(\.[[:alnum:]_.-]+)?~?$"
+comment "#"
 
 ## Keys
 color cyan "^\s*[A-Z0-9_]+"

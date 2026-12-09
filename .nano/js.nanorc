@@ -1,4 +1,5 @@
-syntax "javascript" "\.(mjs)|(js)|(jsx)|(json)$"
+syntax "javascript" "\.(c|m)?js$" "\.jsx$" "\.json$"
+comment "//"
 
 ## Default
 color white "^.+$"
