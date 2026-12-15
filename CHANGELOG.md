@@ -76,6 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: fix spelling and grammar [2a8c6a5](https://github.com/homelab-alpha/dotfiles/commit/2a8c6a58821dab30b2ead7fa206a6fa98413ef54) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs: improve code comments [7a93886](https://github.com/homelab-alpha/dotfiles/commit/7a9388619a1ced62301eb3839ed37053c7900ac2) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore: sync code comments from blueprint [c8f89e5](https://github.com/homelab-alpha/dotfiles/commit/c8f89e59039798040f9d38225a4f2644762dc31c) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore(workflow): sync release and changelog [ea62372](https://github.com/homelab-alpha/dotfiles/commit/ea6237221d3510a6ada8562c2856e80f3b7db55e) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Deprecated
 
