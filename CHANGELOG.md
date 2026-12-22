@@ -78,6 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: improve code comments [7a93886](https://github.com/homelab-alpha/dotfiles/commit/7a9388619a1ced62301eb3839ed37053c7900ac2) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore: sync code comments from blueprint [c8f89e5](https://github.com/homelab-alpha/dotfiles/commit/c8f89e59039798040f9d38225a4f2644762dc31c) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore(workflow): sync release and changelog [ea62372](https://github.com/homelab-alpha/dotfiles/commit/ea6237221d3510a6ada8562c2856e80f3b7db55e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- build(node): move dev tooling to Node.js 26 LTS [e65c9a3](https://github.com/homelab-alpha/dotfiles/commit/e65c9a3567c695062aa51f062d5730ea41d29afd) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Deprecated
 
@@ -103,6 +104,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(scripts): sync two scripts with shell-script [2e42809](https://github.com/homelab-alpha/dotfiles/commit/2e428095d7a6c8ca59b257763a7f5506f961d09f) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix: correct dotfiles bugs [f83dcf4](https://github.com/homelab-alpha/dotfiles/commit/f83dcf41e6e0c8916259c13c35d1df0f7e6d0d0f) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(nano): repair and update the syntax files [b043fca](https://github.com/homelab-alpha/dotfiles/commit/b043fca7aa981b55601ed3cea3ef49defca7438f) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(renovate): prevent broken npm lockfiles [71897c2](https://github.com/homelab-alpha/dotfiles/commit/71897c2c5098ae7ec62cf9773b112d2b7e8ff60d) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Security
 
