@@ -22,7 +22,8 @@
 # Notes:
 # - The script expects this repository in $HOME/dotfiles.
 # - An installation removes .git, .github, and .gitignore from $HOME/dotfiles,
-#   so that folder is no longer a Git repository.
+#   so that folder is no longer a Git repository. After an error, they stay in
+#   place, so you can solve the problem and run the script again.
 # - A next installation does not change the first backup. It copies the current
 #   dotfiles to ~/dotfiles-backup/before-installation-<date>-<time>.
 # - An uninstallation first copies the current dotfiles to
@@ -79,40 +80,43 @@ create_backup() {
 
     # Use the final name only for a complete backup
     rm -rf "$FIRST_BACKUP.partial"
-    copy_to_backup "$FIRST_BACKUP.partial" &&
-        mv "$FIRST_BACKUP.partial" "$backup_dir" || return 1
+    copy_to_backup "$FIRST_BACKUP.partial" || return 1
+    mv "$FIRST_BACKUP.partial" "$backup_dir" || return 1
     echo "Backup completed at: $backup_dir"
 }
 
 # Function to copy the dotfiles, .bash-script, and .nano to $HOME and to create
 # ~/.versioning
 install_dotfiles() {
+    local source_dir="$HOME/dotfiles/dotfiles"
 
-    if [ -d "$HOME/dotfiles/dotfiles" ]; then
+    if [ ! -d "$source_dir" ]; then
+        echo "Error: dotfiles directory not found" >&2
+        return 1
+    fi
 
-        find "$HOME/dotfiles/dotfiles" -name '.bash_*' -exec cp {} "$HOME" \; &&
-            cp "$HOME/dotfiles/dotfiles/.bashrc" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.gitconfig" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.gitignore_global" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.nanorc" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.selected_editor" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.tmux.conf" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.vimrc" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.zshrc" "$HOME" &&
+    if ! {
+        cp "$source_dir"/.bash_* "$HOME" &&
+            cp "$source_dir/.bashrc" "$HOME" &&
+            cp "$source_dir/.gitconfig" "$HOME" &&
+            cp "$source_dir/.gitignore_global" "$HOME" &&
+            cp "$source_dir/.nanorc" "$HOME" &&
+            cp "$source_dir/.selected_editor" "$HOME" &&
+            cp "$source_dir/.tmux.conf" "$HOME" &&
+            cp "$source_dir/.vimrc" "$HOME" &&
+            cp "$source_dir/.zshrc" "$HOME" &&
             cp -r "$HOME/dotfiles/.bash-script" "$HOME" &&
             cp -r "$HOME/dotfiles/.nano" "$HOME" &&
-            if [ ! -d "$HOME/.versioning" ]; then
-                mkdir "$HOME/.versioning"
-            fi
-
-        rm -rf "$HOME/dotfiles/.git" "$HOME/dotfiles/.github" "$HOME/dotfiles/.gitignore"
-
-        echo "dotfiles successfully installed"
-
-    else
-        echo "Error: dotfiles directory not found" >&2
-        exit 1
+            mkdir -p "$HOME/.versioning"
+    }; then
+        echo "Error: Unable to install all dotfiles" >&2
+        return 1
     fi
+
+    # Remove the Git data only after every file is copied
+    rm -rf "$HOME/dotfiles/.git" "$HOME/dotfiles/.github" "$HOME/dotfiles/.gitignore"
+
+    echo "dotfiles successfully installed"
 }
 
 # Function to copy the current dotfiles to a backup before the uninstallation
@@ -164,10 +168,15 @@ restore_backup() {
 
 # Main function for installation
 install() {
-    create_backup &&
-        install_dotfiles &&
-        echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles installation completed" >>"$HOME/dotfiles.log" &&
+    if create_backup &&
+        install_dotfiles; then
+        echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles installation completed" >>"$HOME/dotfiles.log"
         echo "Installation completed. Check ~/dotfiles.log for details."
+    else
+        echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles installation encountered errors" >>"$HOME/dotfiles.log"
+        echo "Installation encountered errors, so it is not complete. Your backup is in ~/dotfiles-backup. Check ~/dotfiles.log for details."
+        return 1
+    fi
 }
 
 # Main function for uninstallation

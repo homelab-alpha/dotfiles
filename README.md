@@ -130,7 +130,8 @@ and follow the prompts. It logs each run in `~/dotfiles.log`.
 >   backup, and removes `~/dotfiles`.
 > - A next installation keeps the first backup and writes a new one to
 >   `~/dotfiles-backup/before-installation-<date>-<time>`.
-> - After an error, the uninstall keeps `~/dotfiles`, so you can try again.
+> - After an error, the script stops with a message and keeps `~/dotfiles`,
+>   including `.git`, so you can solve the problem and try again.
 > - The installer never changes `~/.bash_history`.
 > - `.gitignore_global` applies to every Git repository of your user. It
 >   ignores, among others, `*.log`, `*.patch`, `*.zip`, `Cargo.lock`, and
