@@ -133,8 +133,8 @@ and follow the prompts. It logs each run in `~/dotfiles.log`.
 > - After an error, the uninstall keeps `~/dotfiles`, so you can try again.
 > - The installer never changes `~/.bash_history`.
 > - `.gitignore_global` applies to every Git repository of your user. It
->   ignores, among others, `core`, `*.lock`, `*.log`, `*.patch`, and `.vscode/`.
->   Check it before you add new files with such a name.
+>   ignores, among others, `*.log`, `*.patch`, `*.zip`, `Cargo.lock`, and
+>   `.vscode/`. Check it before you add new files with such a name.
 
 ## Development
 
