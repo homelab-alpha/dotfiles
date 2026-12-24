@@ -115,7 +115,25 @@ chmod +x dotfiles_installer.sh
 ```
 
 The script shows a menu. Choose **Install dotfiles** or **Uninstall dotfiles**
-and follow the prompts.
+and follow the prompts. It logs each run in `~/dotfiles.log`.
+
+> [!IMPORTANT]
+>
+> Know what the script changes before you run it:
+>
+> - **Install** copies your existing dotfiles to
+>   `~/dotfiles-backup/before-installation`, replaces them, and removes `.git`,
+>   `.github`, and `.gitignore` from `~/dotfiles`. That folder is then no longer
+>   a Git repository, so do not run the installer from a clone you develop in.
+> - **Uninstall** copies the current dotfiles to
+>   `~/dotfiles-backup/before-uninstallation`, removes them, restores the backup
+>   from before the installation, and removes `~/dotfiles`.
+> - The uninstall removes every file that matches `~/.bash_*`, so also
+>   `~/.bash_history`. The removed version stays in the backup.
+> - A second installation writes to the same backup folder, so it overwrites the
+>   backup of your original dotfiles.
+> - The installer does not copy `.gitignore_global`. Copy it by hand if you want
+>   to use it.
 
 ## Development
 
@@ -197,7 +215,8 @@ dotfiles/
 │   │   ├── .powershell-psscriptanalyzer.psd1   # PowerShell static analysis rules
 │   │   ├── .textlintrc                         # Text/grammar linting configuration
 │   │   ├── .yaml-lint.yml                      # YAML linting rules
-│   │   └── actionlint.yml                      # GitHub Actions workflow linting rules
+│   │   ├── actionlint.yml                      # GitHub Actions workflow linting rules
+│   │   └── zizmor.yml                          # GitHub Actions workflow security rules
 │   ├── policies/                               # Internal policies and documentation
 │   │   ├── ai_contribution_policy.md           # AI contribution policy (ENG-AI-001)
 │   │   ├── github_actions.md                   # Workflow standards (ENG-CI-001)
@@ -224,6 +243,7 @@ dotfiles/
 │   │   ├── issues.yml                          # Issue automation
 │   │   ├── lint_pull_request.yml               # npm linting for pull requests
 │   │   ├── lint_repository.yml                 # Super Linter
+│   │   ├── manage_workflows.yml                # Switches the other workflows on or off
 │   │   ├── merge_conflicts.yml                 # Merge conflict detection
 │   │   ├── milestone_manager.yml               # Milestone automation
 │   │   ├── pull_request.yml                    # Pull request automation
@@ -296,6 +316,7 @@ on push, pull request, and scheduled triggers.
 | `issues.yml`                         | Issue events, manual         | Automates issue labeling and triage                           |
 | `lint_pull_request.yml`              | PR, manual                   | Runs `npm run lint` on the changed files                      |
 | `lint_repository.yml`                | Push to `main`, manual       | Runs Super Linter across the codebase                         |
+| `manage_workflows.yml`               | Manual                       | Switches the other workflows on or off, one checkbox each     |
 | `merge_conflicts.yml`                | Push, PR                     | Detects merge conflicts in open pull requests                 |
 | `milestone_manager.yml`              | Manual                       | Automates milestone creation and lifecycle                    |
 | `pull_request.yml`                   | PR events, reviews, manual   | Pull request automation and validation                        |
@@ -335,27 +356,26 @@ uses Prettier, textlint, and a merge conflict marker check with the
 configuration files below. Pushes to `main` run
 [Super Linter](https://github.com/super-linter/super-linter), configured through
 `.github/super_linter.env`. The following linters are enabled: Bash, Bash Exec,
-Checkov, ENV, GitHub Actions (actionlint), Gitleaks, Git merge conflict markers,
-JSON (Prettier), Markdown (Prettier), Natural Language (textlint), Pre-commit,
-Renovate, and YAML (Prettier).
+Checkov, ENV, GitHub Actions (actionlint and zizmor), Gitleaks, Git merge
+conflict markers, JSON (Prettier), Markdown (Prettier), Natural Language
+(textlint), Pre-commit, Renovate, and YAML (Prettier).
 
 Super Linter reads its configuration files from `.github/linters/`: the rules
-for Checkov, Gitleaks, textlint, actionlint, and PowerShell. The same folder
-holds the rules for markdownlint and yamllint, which only the local pre-commit
-hooks use.
+for Checkov, Gitleaks, textlint, actionlint, zizmor, and PowerShell. The same
+folder holds the rules for markdownlint and yamllint, which only the local
+pre-commit hooks use.
 
 ### Dependency Management
 
 Dependency updates are managed by [Renovate](https://github.com/apps/renovate).
 The configuration in `.github/renovate.json` pins GitHub Actions to commit SHAs
 and npm packages to exact versions, pins container images and pre-commit hooks
-to digests or commit SHAs, opens a pull request for the newest release at once
-but waits until it is 3 days old before it can be merged, and prioritizes
-security updates. Renovate groups updates by kind, and all non-major npm updates
-arrive in one pull request, as do all non-major Docker Compose image updates.
-Nothing is automerged; a maintainer reviews every update. Pull Request
-Automation does not put the pull requests of Renovate back to draft. Renovate
-also keeps a dependency dashboard issue.
+to digests or commit SHAs, opens a pull request for the newest release that is
+at least 3 days old, and prioritizes security updates. Renovate groups updates
+by kind, and all non-major npm updates arrive in one pull request, as do all
+non-major Docker Compose image updates. Nothing is automerged; a maintainer
+reviews every update. Pull Request Automation does not put the pull requests of
+Renovate back to draft. Renovate also keeps a dependency dashboard issue.
 
 ## Policies and Standards
 
