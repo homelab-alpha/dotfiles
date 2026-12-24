@@ -126,14 +126,15 @@ and follow the prompts. It logs each run in `~/dotfiles.log`.
 >   `.github`, and `.gitignore` from `~/dotfiles`. That folder is then no longer
 >   a Git repository, so do not run the installer from a clone you develop in.
 > - **Uninstall** copies the current dotfiles to
->   `~/dotfiles-backup/before-uninstallation`, removes them, restores the backup
->   from before the installation, and removes `~/dotfiles`.
-> - The uninstall removes every file that matches `~/.bash_*`, so also
->   `~/.bash_history`. The removed version stays in the backup.
-> - A second installation writes to the same backup folder, so it overwrites the
->   backup of your original dotfiles.
-> - The installer does not copy `.gitignore_global`. Copy it by hand if you want
->   to use it.
+>   `~/dotfiles-backup/before-uninstallation`, removes them, restores the first
+>   backup, and removes `~/dotfiles`.
+> - A next installation keeps the first backup and writes a new one to
+>   `~/dotfiles-backup/before-installation-<date>-<time>`.
+> - After an error, the uninstall keeps `~/dotfiles`, so you can try again.
+> - The installer never changes `~/.bash_history`.
+> - `.gitignore_global` applies to every Git repository of your user. It
+>   ignores, among others, `core`, `*.lock`, `*.log`, `*.patch`, and `.vscode/`.
+>   Check it before you add new files with such a name.
 
 ## Development
 
