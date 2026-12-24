@@ -6,9 +6,6 @@
 /run/*
 !*/.keep
 
-# coredumps
-core
-
 # Cache files
 .cache/
 *.bak
@@ -18,7 +15,6 @@ core
 
 # Trash and metadata
 .Trash-*
-*.lock
 *.pid
 
 # ---------------------------------
