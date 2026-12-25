@@ -107,6 +107,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(nano): repair and update the syntax files [b043fca](https://github.com/homelab-alpha/dotfiles/commit/b043fca7aa981b55601ed3cea3ef49defca7438f) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(renovate): prevent broken npm lockfiles [71897c2](https://github.com/homelab-alpha/dotfiles/commit/71897c2c5098ae7ec62cf9773b112d2b7e8ff60d) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(installer): protect backups and report errors [df9e184](https://github.com/homelab-alpha/dotfiles/commit/df9e184ea167283184cb724c99c0ed9ec1dfe588) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(workflows): keep PRs open, check dev branches [7ef0460](https://github.com/homelab-alpha/dotfiles/commit/7ef04602cc162462e677caff2bb238108dd89317) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(workflows): repair workflows and docs [bf556e7](https://github.com/homelab-alpha/dotfiles/commit/bf556e79462f77b6369e77c45ca9158ae543fbc7) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Security
 
