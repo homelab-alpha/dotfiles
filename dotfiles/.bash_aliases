@@ -61,7 +61,7 @@ alias cddocker="cd $docker_dir/"
 alias cddownloads="cd $downloads_dir"
 alias cdlog="cd $log_dir"
 alias cdssh="cd $HOME/.ssh"
-alias cdssl="cd $HOME/ssl"
+alias cdssl="cd $HOME/tls"
 alias cdtrash="cd $HOME/.local/share/Trash/files/"
 alias cdversioning="cd $HOME/.versioning"
 
@@ -255,13 +255,13 @@ alias dnf-rm-old-kernel="sudo dnf remove --oldinstallonly --setopt installonly_l
 
 ##### Dotfiles:
 alias git-install-dotfiles="git clone https://github.com/homelab-alpha/dotfiles.git && cd dotfiles && echo 1 | ./dotfiles_installer.sh"
-alias uninstall-dotfiles="cd dotfiles && echo 1 | ./dotfiles_installer.sh"
+alias uninstall-dotfiles="(cd $HOME/dotfiles && echo 2 | ./dotfiles_installer.sh)"
 
 ##### Hugo
 alias hugo-up="hugo server --disableFastRender --noHTTPCache --buildDrafts"
 
 ##### OpenSSL
-alias git-install-openssl="git clone https://github.com/homelab-alpha/openssl.git && cd openssl && ./openssl_installer.sh && cd && exec bash"
+alias git-install-openssl="git clone https://github.com/homelab-alpha/openssl.git $HOME/openssl && chmod +x $HOME/openssl/scripts/*.sh $HOME/openssl/scripts/*/*.sh && $HOME/openssl/scripts/tls_dotfiles_installer.sh && exec bash"
 
 ##### Scripts:
 alias install-dart-sass="$bash_script_dir/install_latest_dart_sass.sh"
