@@ -54,14 +54,20 @@ function targzip() {
 ########################################################################################################################
 
 # Archive Files and Folders
-# Description: Create an encrypted .tar.zip archive of a folder. zip asks for
-# a password.
+# Description: Create a .tar.zip archive of a folder, encrypted with AES-256.
+# 7-Zip (7z, 7zz, or 7za) asks for a password, and once more to verify it.
 # Usage example: tarzip /path/to/folder
 function tarzip() {
   local input_folder="$1"
   local timestamp="$(date +'%b_%d_%Y_%H_%M_%S' | tr '[:upper:]' '[:lower:]')"
   local tmp_file="${input_folder%/}_$timestamp.tar"
   local zip_file="${input_folder%/}_$timestamp.tar.zip"
+
+  local cmd="$(command -v 7z || command -v 7zz || command -v 7za)"
+  if [ -z "$cmd" ]; then
+    echo "Error: 7-Zip (7z) is not installed."
+    return 1
+  fi
 
   # Create a .tar archive
   echo ""
@@ -73,19 +79,30 @@ function tarzip() {
   local size=$(stat -c "%s" "$tmp_file" 2>/dev/null)
   [ -z "$size" ] && size=$(stat -f "%z" "$tmp_file" 2>/dev/null)
 
-  # Compress the .tar archive using zip
-  local cmd="zip"
+  # -p without a value lets 7-Zip ask for the password, so it is not in the
+  # process list or in the shell history
   echo ""
-  echo "Compressing .tar using $cmd..."
-  # $cmd "$zip_file" --encrypt --recurse-paths -9 --verbose "$tmp_file" || return 1
-  $cmd "$zip_file" --encrypt --recurse-paths -9 "$tmp_file" || return 1
-  [ -f "$tmp_file" ] && rm "$tmp_file"
+  echo "Compressing and encrypting .tar using $cmd..."
+  if ! "$cmd" a -tzip -mem=AES256 -mx=9 -p -- "$zip_file" "$tmp_file"; then
+    command rm -f "$tmp_file" "$zip_file"
+    return 1
+  fi
+  command rm -f "$tmp_file"
 
-  # Verify the zip archive
+  # An archive that opens with an empty password is not protected
+  if printf '\n' | "$cmd" t -- "$zip_file" >/dev/null 2>&1; then
+    echo "Error: the password is empty, so the archive is not protected."
+    command rm -f "$zip_file"
+    return 1
+  fi
+
+  # 7-Zip asks for the password only once above, so this also finds a typo
   echo ""
-  echo "Verifying $zip_file using $cmd..."
-  # $cmd "$zip_file" --test --verbose || return 1
-  $cmd "$zip_file" --test || return 1
+  echo "Verifying $zip_file using $cmd. Enter the same password again..."
+  if ! "$cmd" t -- "$zip_file"; then
+    echo "Error: the verification failed. Remove $zip_file and try again."
+    return 1
+  fi
 
   echo ""
   echo "$zip_file has been successfully created and verified."
@@ -110,6 +127,7 @@ function ex() {
     *.tar) tar -xvf "$1" ;;
     *.tbz2) tar -jxvf "$1" ;;
     *.tgz) tar -zxvf "$1" ;;
+    *.tar.zip) "$(command -v 7z || command -v 7zz || command -v 7za || echo 7z)" x -- "$1" ;; # From tarzip: unzip does not support AES
     *.zip | *.ZIP) unzip "$1" ;;
     *.pax) cat "$1" | pax -r ;;
     *.pax.Z) uncompress "$1" --stdout | pax -r ;;
