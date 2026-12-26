@@ -80,6 +80,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore(workflow): sync release and changelog [ea62372](https://github.com/homelab-alpha/dotfiles/commit/ea6237221d3510a6ada8562c2856e80f3b7db55e) by [@homelab-alpha](https://github.com/homelab-alpha)
 - build(node): move dev tooling to Node.js 26 LTS [e65c9a3](https://github.com/homelab-alpha/dotfiles/commit/e65c9a3567c695062aa51f062d5730ea41d29afd) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs: sync documentation with the code [bcb51fa](https://github.com/homelab-alpha/dotfiles/commit/bcb51fa1e7312f7b43d969655ec3dc62139ca95e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: correct outdated documentation [316e5ba](https://github.com/homelab-alpha/dotfiles/commit/316e5ba7826b481a74bfd6e9eafb9231ad9373f1) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: correct the remaining references [60993c5](https://github.com/homelab-alpha/dotfiles/commit/60993c5f31f110db578af3b348a5e08cd28283c2) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Deprecated
 
@@ -109,8 +111,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(installer): protect backups and report errors [df9e184](https://github.com/homelab-alpha/dotfiles/commit/df9e184ea167283184cb724c99c0ed9ec1dfe588) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(workflows): keep PRs open, check dev branches [7ef0460](https://github.com/homelab-alpha/dotfiles/commit/7ef04602cc162462e677caff2bb238108dd89317) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(workflows): repair workflows and docs [bf556e7](https://github.com/homelab-alpha/dotfiles/commit/bf556e79462f77b6369e77c45ca9158ae543fbc7) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(aliases): repair three aliases [16b230a](https://github.com/homelab-alpha/dotfiles/commit/16b230a20a32fcbe2839c7165fa14361c840e702) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(workflows): support pull requests from forks [eb1e0ca](https://github.com/homelab-alpha/dotfiles/commit/eb1e0cae5c196d68424b4fd7f4bfad3b965e998f) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(gpg): store the key in the chosen directory [faf0253](https://github.com/homelab-alpha/dotfiles/commit/faf02533ca42ed1ee83234f0c5836ae78f2ed4f3) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Security
 
 - Override the transitive dev dependencies `glob` (14.0.3) and `minimatch`
   (11.0.3) to fix Dependabot alerts, which textlint pulls in
+- fix(security): verify downloads and hide keys [081e90c](https://github.com/homelab-alpha/dotfiles/commit/081e90c7cec59c1e5e6de30d2e5ad9d43392bfdf) by [@homelab-alpha](https://github.com/homelab-alpha)
