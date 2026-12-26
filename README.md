@@ -125,9 +125,11 @@ and follow the prompts. It logs each run in `~/dotfiles.log`.
 >   `~/dotfiles-backup/before-installation`, replaces them, and removes `.git`,
 >   `.github`, and `.gitignore` from `~/dotfiles`. That folder is then no longer
 >   a Git repository, so do not run the installer from a clone you develop in.
+> - **Install** also copies the folders `.bash-script` and `.nano` to your home
+>   folder, and creates the folder `~/.versioning`.
 > - **Uninstall** copies the current dotfiles to
 >   `~/dotfiles-backup/before-uninstallation`, removes them, restores the first
->   backup, and removes `~/dotfiles`.
+>   backup, and removes `~/dotfiles`. It keeps `~/.versioning`.
 > - A next installation keeps the first backup and writes a new one to
 >   `~/dotfiles-backup/before-installation-<date>-<time>`.
 > - After an error, the script stops with a message and keeps `~/dotfiles`,
