@@ -114,6 +114,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(aliases): repair three aliases [16b230a](https://github.com/homelab-alpha/dotfiles/commit/16b230a20a32fcbe2839c7165fa14361c840e702) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(workflows): support pull requests from forks [eb1e0ca](https://github.com/homelab-alpha/dotfiles/commit/eb1e0cae5c196d68424b4fd7f4bfad3b965e998f) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(gpg): store the key in the chosen directory [faf0253](https://github.com/homelab-alpha/dotfiles/commit/faf02533ca42ed1ee83234f0c5836ae78f2ed4f3) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(deps): update js-yaml and Renovate config [1f5822c](https://github.com/homelab-alpha/dotfiles/commit/1f5822c08f17f322065914461759307828ba8856) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Security
 
